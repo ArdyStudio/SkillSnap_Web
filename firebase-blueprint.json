@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "A microlearning course",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "duration": { "type": "integer", "description": "Duration in minutes" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "instructor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "thumbnail", "duration", "level", "category"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public and private user data",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Tracking user completion of courses",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "progress": { "type": "integer", "description": "Percentage 0-100" },
+        "lastAccessed": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "progress", "lastAccessed"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved courses for later",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Publicly available microlearning courses"
+    },
+    "/users/{userId}/profile/public": {
+      "schema": "UserProfile",
+      "description": "Public profile info"
+    },
+    "/users/{userId}/profile/private": {
+      "schema": "UserProfile",
+      "description": "Private sensitive info (PII)"
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": "UserProgress",
+      "description": "Courses the user is currently taking"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "Courses the user has bookmarked"
+    }
+  }
+}
